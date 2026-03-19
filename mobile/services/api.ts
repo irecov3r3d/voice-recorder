@@ -68,8 +68,10 @@ export interface ComparisonResult {
       stereoWidth: number;
       frequencyBalance: number;
       overallScore: number;
+      promptAdherence: number;
     };
     generationTime: number;
+    cost: number;
   }>;
   bestGeneration: string;
   totalCost: number;

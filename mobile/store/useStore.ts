@@ -35,7 +35,7 @@ interface StoreState {
   removeSong: (id: string) => void;
   setCurrentSong: (song: Song | null) => void;
   setGenerating: (isGenerating: boolean) => void;
-  setGenerationProgress: (progress: number) => void;
+  setGenerationProgress: (progress: number | ((prev: number) => number)) => void;
   loadSongs: () => void;
   saveSongs: () => void;
   updateSettings: (settings: Partial<StoreState['settings']>) => void;
@@ -80,7 +80,9 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   setGenerationProgress: (progress) => {
-    set({ generationProgress: progress });
+    set((state) => ({
+      generationProgress: typeof progress === 'function' ? progress(state.generationProgress) : progress
+    }));
   },
 
   loadSongs: () => {
