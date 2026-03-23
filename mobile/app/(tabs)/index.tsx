@@ -99,7 +99,7 @@ export default function GenerateScreen() {
     try {
       // Simulate progress updates
       const progressInterval = setInterval(() => {
-        setGenerationProgress((prev) => Math.min(prev + 0.05, 0.95));
+        setGenerationProgress((prev: number) => Math.min(prev + 0.05, 0.95));
       }, 1000);
 
       const request: GenerateSongRequest = {

@@ -48,33 +48,32 @@ export class LyricsService {
     for (const line of lines) {
       const trimmed = line.trim();
 
-      // Detect section markers
-      if (trimmed.match(/^\[?(verse|chorus|bridge|pre-chorus|outro|intro)/i)) {
-        if (currentSection) {
+      // Detect section markers like [Verse 1], Chorus, [bridge]
+      const match = trimmed.match(/^\[?(verse|chorus|bridge|pre-chorus|outro|intro)(?:\s+\d+)?\]?$/i);
+      if (match) {
+        if (currentSection && currentSection.text) {
           sections.push(currentSection);
         }
 
-        const type = trimmed
-          .toLowerCase()
-          .replace(/[\[\]]/g, '')
-          .split(' ')[0] as LyricSection['type'];
+        const type = (match[1] || 'verse').toLowerCase() as LyricSection['type'];
 
         currentSection = {
-          type: type || 'verse',
+          type: type,
           text: '',
         };
-      } else if (trimmed && currentSection) {
-        currentSection.text += (currentSection.text ? '\n' : '') + trimmed;
-      } else if (trimmed && !currentSection) {
-        // Default to verse if no section marker
-        currentSection = {
-          type: 'verse',
-          text: trimmed,
-        };
+      } else if (trimmed) {
+        if (!currentSection) {
+          currentSection = {
+            type: 'verse',
+            text: trimmed,
+          };
+        } else {
+          currentSection.text += (currentSection.text ? '\n' : '') + trimmed;
+        }
       }
     }
 
-    if (currentSection) {
+    if (currentSection && currentSection.text) {
       sections.push(currentSection);
     }
 

@@ -230,7 +230,7 @@ export default function AudioPlayer({ song, onClose, autoPlay = false, compact =
           value={position}
           onValueChange={setPosition}
           onSlidingStart={() => setIsSeeking(true)}
-          onSlidingComplete={(value) => {
+          onSlidingComplete={(value: number) => {
             setIsSeeking(false);
             handleSeek(value);
           }}

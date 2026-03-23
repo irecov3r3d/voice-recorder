@@ -13,7 +13,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Audio } from 'expo-av';
-import type { GenerationResult } from '../services/api';
+import type { ComparisonResult, Song, GenerateSongRequest } from '../services/api';
 
 const { width, height } = Dimensions.get('window');
 const SWIPE_THRESHOLD = width * 0.25;
@@ -23,7 +23,7 @@ export default function ComparisonScreen() {
   const router = useRouter();
 
   // Parse comparison data from params
-  const generations: GenerationResult[] = params.generations
+  const generations: ComparisonResult["generations"] = params.generations
     ? JSON.parse(params.generations as string)
     : [];
   const bestGenerationId = params.bestGeneration as string;
